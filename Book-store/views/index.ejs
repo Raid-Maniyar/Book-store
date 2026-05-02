@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<div class="container">
+
+    <div class="summary">
+        <h2>Total Books Available: <%= totalBooks %></h2>
+    </div>
+
+    <div class="book-grid">
+
+        <% books.forEach((book) => { %>
+
+            <div class="book-card">
+
+                <img src="<%= book.image %>" alt="book">
+
+                <div class="book-content">
+                    <h2><%= book.title %></h2>
+
+                    <p><strong>Author:</strong> <%= book.author %></p>
+                    <p><strong>Category:</strong> <%= book.category %></p>
+                    <p><strong>Price:</strong> ₹<%= book.price %></p>
+                    <p><strong>Quantity:</strong> <%= book.quantity %></p>
+
+                    <div class="actions">
+                        <a href="/view-book/<%= book._id %>" class="btn view-btn">View</a>
+
+                        <a href="/edit-book/<%= book._id %>" class="btn edit-btn">Edit</a>
+
+                        <a href="/delete-book/<%= book._id %>" class="btn delete-btn">Delete</a>
+                    </div>
+                </div>
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

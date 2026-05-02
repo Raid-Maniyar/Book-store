@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+<div class="form-container">
+
+    <h1>Edit Book</h1>
+
+    <form action="/update-book/<%= book._id %>" method="POST" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Book Title</label>
+            <input type="text" name="title" value="<%= book.title %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Author Name</label>
+            <input type="text" name="author" value="<%= book.author %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="category" value="<%= book.category %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" name="price" value="<%= book.price %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" name="quantity" value="<%= book.quantity %>" required>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="5"><%= book.description %></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Replace Book Cover</label>
+            <input type="file" name="image">
+        </div>
+
+        <button type="submit" class="submit-btn">Update Book</button>
+
+    </form>
+
+</div>
+
+<%- include('partials/footer') %>
